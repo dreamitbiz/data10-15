@@ -291,4 +291,11 @@ test('검토표·이력 내보내기 표 — 머리와 칸 수가 같음', () =>
   const hr = L.historyRows(L.issueDoc([], 'inv', GS[1], '2026-10-21', S).history); assert.equal(hr[0].length, L.HISTORY_HEAD.length); assert.equal(hr[0][0], 'INV-2026-10-001');
 });
 
+const { versions } = await import('../scripts/bump-version.mjs');
+test('판 맞추기 — index.html ?v= · logic.js · app.js 가 같은 판 (scripts/bump-version.mjs)', () => {
+  const v = versions();
+  assert.equal(v.logic, L.VERSION, 'logic.js VERSION'); assert.equal(v.app, L.VERSION, 'app.js APP_VERSION');
+  assert.ok(v.html.length >= 8 && v.html.every(x => x === L.VERSION), 'index.html 의 모든 js·css 에 ?v=' + L.VERSION + ' — ' + JSON.stringify(v.html));
+});
+
 console.log('\n' + passed + '개 통과' + (process.exitCode ? ' — 실패 있음' : ''));
